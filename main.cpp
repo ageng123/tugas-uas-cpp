@@ -116,10 +116,10 @@ int main(){
     tree.insertNode(direktur, nullptr);
     
     // Level 2: Anak-anak dari Direktur
-    Node* kadivPenerbitan = new Node("101030", "Cecep", "Kepala Devisi Penerbitan");
+    Node* kadivPenerbitan = new Node("101030", "Cecep", "Kepala Divisi Penerbitan");
     tree.insertNode(kadivPenerbitan, direktur);
     
-    Node* kadivPemasaran = new Node("102000", "Fajar", "Kepala Devisi Pemasaran");
+    Node* kadivPemasaran = new Node("102000", "Fajar", "Kepala Divisi Pemasaran");
     tree.insertNode(kadivPemasaran, direktur);
 
     // Level 3: Anak-anak dari Kepala Devisi Penerbitan (Cecep)
@@ -206,20 +206,12 @@ int main(){
                 int cari_pilihan;
                 std::string input_cari;
                 std::cout << "\nCARI DATA BERDASARKAN:" << std::endl;
-                // std::cout << "1. Nama" << std::endl;
-                // std::cout << "Pilihan: ";
-                // std::cin >> cari_pilihan;
-                // std::cin.ignore();
                 intPilihan = 3;
                 std::cout << "Masukkan kata kunci: ";
                 std::getline(std::cin, input_cari);
                 
                 Node* unit_node = nullptr;
-                // if (cari_pilihan == 1) {
-                    unit_node = tree.findNodeByName(tree.root, input_cari);
-                // } else if (cari_pilihan == 2) {
-                    // unit_node = tree.findNodeByNim(tree.root, input_cari);
-                // }
+                unit_node = tree.findNodeByName(tree.root, input_cari);
                 
                 if (unit_node != nullptr) {
                     tree.printAsTable(unit_node);
